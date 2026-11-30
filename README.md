@@ -232,7 +232,7 @@ Além do que o enunciado pede, foram corrigidos alguns problemas do código do l
 - **CSS em rotas aninhadas:** o CSS do tema era carregado por um caminho relativo e falhava ao abrir diretamente páginas como `/admin/sponsors`.
 - **Botão de logout no *back-office*:** pede confirmação e termina a sessão.
 - **Palavra-passe e chaves fora das respostas da API:** as rotas que devolvem utilizadores enviavam o *hash* da palavra-passe e a chave que assina o JWT. O modelo do utilizador passou a retirá-los de todas as respostas.
-- **Edição de utilizadores e do perfil:** a edição apagava a palavra-passe e as chaves; a lista de utilizadores nunca era guardada no Vuex (faltava a constante `SET_USERS`); e a data de nascimento aparecia vazia, o que bloqueava o formulário. A palavra-passe passou a ser opcional na edição: em branco, mantém-se a atual.
+- **Edição de utilizadores e do perfil:** a edição gravava a palavra-passe nova sem *hash*, e o login deixava de funcionar; a lista de utilizadores nunca era guardada no Vuex (faltava a constante `SET_USERS`); e a data de nascimento aparecia vazia, o que bloqueava o formulário. A palavra-passe passou a ser opcional na edição: em branco, mantém-se a atual.
 - **Filtros nas listagens novas:** as listagens de patrocinadores e especialistas ignoram a *query string*, para não aceitar operadores do MongoDB vindos do URL (por exemplo, `?name[$ne]=`).
 
 ## Variáveis de ambiente da API
