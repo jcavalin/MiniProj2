@@ -6,6 +6,7 @@ const UserMessages = require("../messages/user.messages");
 const JWT = require("jsonwebtoken");
 const CONFIG = require("../config/config");
 const Animal = require("../models/animal.model");
+const bcrypt = require("bcryptjs");
 
 exports.get = (req, res) => {
 
@@ -92,10 +93,19 @@ exports.update = (req, res) => {
     const errors = validationResult(req).array();
     if (errors.length > 0) return res.status(406).send(errors);
 
+    const changes = { ...req.body };
+    delete changes._id;
+    delete changes.auth;
+    if (req.body.auth) {
+        if (req.body.auth.username) changes["auth.username"] = req.body.auth.username;
+        if (req.body.auth.password)
+            changes["auth.password"] = bcrypt.hashSync(escape(req.body.auth.password), bcrypt.genSaltSync(2));
+    }
+
     User.findOneAndUpdate({
         _id: req.params.id
     }, {
-        $set: req.body
+        $set: changes
     }, {
         new: true
     }, (error, user) => {
