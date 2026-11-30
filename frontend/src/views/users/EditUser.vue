@@ -151,7 +151,7 @@ export default {
   },
   data: () => {
     return {
-      user: {}
+      user: { location: {}, auth: {}, gamification: {} }
     };
   },
   computed: {
@@ -176,6 +176,7 @@ export default {
   },
   created() {
     const user = this.getUsersById(this.$route.params.userId);
+    if (!user) return this.$router.push({ name: "listUsers" });
     this.user = { ...user, auth: { ...user.auth } };
     if (this.user.birth_date) this.user.birth_date = this.user.birth_date.slice(0, 10);
   }
