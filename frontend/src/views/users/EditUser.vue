@@ -111,8 +111,7 @@
                 type="password"
                 class="form-control form-control-lg"
                 id="txtPassword"
-                placeholder="escreve password"
-                required
+                placeholder="nova password (deixa vazio para manter)"
               />
             </div>
             <div class="form-group">
@@ -176,7 +175,9 @@ export default {
     }
   },
   created() {
-    this.user = this.getUsersById(this.$route.params.userId);
+    const user = this.getUsersById(this.$route.params.userId);
+    this.user = { ...user, auth: { ...user.auth } };
+    if (this.user.birth_date) this.user.birth_date = this.user.birth_date.slice(0, 10);
   }
 };
 </script>
