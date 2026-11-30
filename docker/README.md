@@ -22,7 +22,7 @@ Na primeira vez demora alguns minutos (o `npm ci` corre dentro de cada contentor
 
 - `docker/mongo-init/01-animais.js`: os 4 animais de `frontend/db/db.json`. As fotografias do cão e do gato originais já não existem e foram trocadas por imagens do Wikimedia Commons;
 - `docker/mongo-init/02-quizzes.js`: 6 questões, 2 quizzes e os 5 níveis de utilizador, no lugar das coleções `questions`, `quizzes` e `user_levels` que o enunciado manda copiar da base de dados do livro (no MongoDB Atlas);
-- `docker/mongo-init/03-patrocinadores.js`: 3 patrocinadores, ligados aos animais pelo nome;
+- `docker/mongo-init/03-patrocinadores.js`: 3 patrocinadores, ligados aos animais pelo nome. Os logótipos são imagens do Wikimedia Commons;
 - `docker/mongo-init/04-especialistas.js`: 4 especialistas de instituições de Lisboa, com a área igual a um grupo dos animais.
 
 **Comandos úteis**

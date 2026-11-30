@@ -8,7 +8,7 @@ db.sponsors.insertMany([
   {
     name: "Jardim Zoológico de Lisboa",
     type: "Empresa",
-    logo: "http://localhost:8080/assets/images/logo_email.png",
+    logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Paw-print.svg?width=200",
     email: "patrocinios@zoo-exemplo.pt",
     animals: [animal("cão"), animal("gato"), animal("cavalo")],
     active: true
@@ -24,7 +24,7 @@ db.sponsors.insertMany([
   {
     name: "Natura Seguros, S.A.",
     type: "Empresa",
-    logo: "",
+    logo: "https://commons.wikimedia.org/wiki/Special:FilePath/Green_leaf.svg?width=200",
     email: "contacto@natura-exemplo.pt",
     animals: [animal("pardal"), animal("cavalo")],
     active: true
