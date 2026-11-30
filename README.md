@@ -232,8 +232,15 @@ Além do que o enunciado pede, foram corrigidos alguns problemas do código do l
 - **CSS em rotas aninhadas:** o CSS do tema era carregado por um caminho relativo e falhava ao abrir diretamente páginas como `/admin/sponsors`.
 - **Botão de logout no *back-office*:** pede confirmação e termina a sessão.
 - **Palavra-passe e chaves fora das respostas da API:** as rotas que devolvem utilizadores enviavam o *hash* da palavra-passe e a chave que assina o JWT. O modelo do utilizador passou a retirá-los de todas as respostas.
-- **Edição de utilizadores e do perfil:** a edição gravava a palavra-passe nova sem *hash*, e o login deixava de funcionar; a lista de utilizadores nunca era guardada no Vuex (faltava a constante `SET_USERS`); e a data de nascimento aparecia vazia, o que bloqueava o formulário. A palavra-passe passou a ser opcional na edição: em branco, mantém-se a atual.
+- **Edição de utilizadores e do perfil:** a edição gravava a palavra-passe nova sem *hash*, e o login deixava de funcionar; a lista de utilizadores nunca era guardada no Vuex (faltava a constante `SET_USERS`); e a data de nascimento aparecia vazia, o que bloqueava o formulário. A palavra-passe passou a ser opcional na edição: em branco, mantém-se a atual. Além disso, só o próprio utilizador ou um administrador podem editar uma conta, e só um administrador pode alterar o tipo de utilizador.
 - **Filtros nas listagens novas:** as listagens de patrocinadores e especialistas ignoram a *query string*, para não aceitar operadores do MongoDB vindos do URL (por exemplo, `?name[$ne]=`).
+
+### Limitações conhecidas do código original
+
+Estes problemas vêm do código do livro e ficaram por corrigir, por estarem fora do âmbito do enunciado. Não se alcançam pelos botões da interface, só com pedidos diretos à API:
+
+- O registo público (`POST /users`) aceita o campo `type`, por isso é possível criar uma conta já como administrador sem sessão iniciada.
+- As rotas para apagar, ativar e desativar utilizadores (`DELETE /users/:id`, `/users/activate/:id` e `/users/deactivate/:id`) só exigem sessão iniciada, e não perfil de administrador.
 
 ## Variáveis de ambiente da API
 
