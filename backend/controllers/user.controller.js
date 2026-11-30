@@ -7,6 +7,7 @@ const JWT = require("jsonwebtoken");
 const CONFIG = require("../config/config");
 const Animal = require("../models/animal.model");
 const bcrypt = require("bcryptjs");
+const AuthMessages = require("../messages/auth.messages");
 
 exports.get = (req, res) => {
 
@@ -93,9 +94,17 @@ exports.update = (req, res) => {
     const errors = validationResult(req).array();
     if (errors.length > 0) return res.status(406).send(errors);
 
-    const changes = { ...req.body };
+    const isAdmin = req.user.type === "admin";
+    if (!isAdmin && String(req.user._id) !== req.params.id)
+        return res.status(AuthMessages.error.e2.http).send(AuthMessages.error.e2);
+
+    const changes = {};
+    Object.keys(req.body)
+        .filter(key => !key.includes(".") && !key.startsWith("$"))
+        .forEach(key => changes[key] = req.body[key]);
     delete changes._id;
     delete changes.auth;
+    if (!isAdmin) delete changes.type;
     if (req.body.auth) {
         if (req.body.auth.username) changes["auth.username"] = req.body.auth.username;
         if (req.body.auth.password)
