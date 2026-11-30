@@ -224,6 +224,17 @@ async addExpert(token, payload) {
 
 O projeto original não tem testes automáticos, e este miniprojeto segue a mesma opção. Cada funcionalidade foi verificada à mão no *browser*, em ecrã largo (1280 px) e em *mobile* (375 px).
 
+## Correções e melhorias ao código original
+
+Além do que o enunciado pede, foram corrigidos alguns problemas do código do livro e acrescentadas pequenas melhorias:
+
+- **Sessão ao recarregar a página:** o *token* era gravado no `localStorage` com um nome (`STORAGE_ACCESS_TOKEN`) e lido com outro (`user_token`), por isso a sessão perdia-se ao recarregar.
+- **CSS em rotas aninhadas:** o CSS do tema era carregado por um caminho relativo e falhava ao abrir diretamente páginas como `/admin/sponsors`.
+- **Botão de logout no *back-office*:** pede confirmação e termina a sessão.
+- **Palavra-passe e chaves fora das respostas da API:** as rotas que devolvem utilizadores enviavam o *hash* da palavra-passe e a chave que assina o JWT. O modelo do utilizador passou a retirá-los de todas as respostas.
+- **Edição de utilizadores e do perfil:** a edição apagava a palavra-passe e as chaves; a lista de utilizadores nunca era guardada no Vuex (faltava a constante `SET_USERS`); e a data de nascimento aparecia vazia, o que bloqueava o formulário. A palavra-passe passou a ser opcional na edição: em branco, mantém-se a atual.
+- **Filtros nas listagens novas:** as listagens de patrocinadores e especialistas ignoram a *query string*, para não aceitar operadores do MongoDB vindos do URL (por exemplo, `?name[$ne]=`).
+
 ## Variáveis de ambiente da API
 
 O ficheiro `backend/config/config.js` do livro trazia a palavra-passe da base de dados Atlas e de uma conta de correio dos autores. Esses valores foram retirados do código atual (continuam no primeiro commit, que reproduz o original), e a configuração vem agora só de variáveis de ambiente:
