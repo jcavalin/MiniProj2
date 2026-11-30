@@ -23,7 +23,7 @@ Miniprojeto da Tarefa 3.2 de Programação Web Avançada (MEIW, Universidade Abe
 **Em ambas as entidades**
 
 - Os dados são validados no *front-end* (campos obrigatórios, email, URL) e de novo na API, que recusa dados inválidos com `406`;
-- Todas as rotas da API exigem sessão iniciada (*token* JWT);
+- Todas as rotas novas exigem sessão iniciada (*token* JWT) e perfil de administrador;
 - Os textos vindos da base de dados são mostrados nas janelas como texto, nunca como HTML;
 - *Design* responsivo: abaixo de 768 px, as tabelas passam a cartões (um por registo), os botões dos formulários ocupam a largura toda e os títulos ficam mais pequenos. Os estilos partilhados estão em `frontend/src/assets/css/backoffice.css`.
 
@@ -72,7 +72,7 @@ Mais pormenores (comandos úteis e alterações ao código original): [docker/RE
 
 ### Sem Docker
 
-Segue os passos do enunciado, com as mesmas portas, base de dados e credenciais. É preciso ter:
+Seguir os passos do enunciado, com as mesmas portas, base de dados e credenciais. É preciso ter:
 
 - **Node.js 16** (o vue-cli 4 não arranca em Node 17 ou mais recente sem a variável `NODE_OPTIONS=--openssl-legacy-provider`; com o [nvm](https://github.com/nvm-sh/nvm): `nvm install 16 && nvm use 16`);
 - **MongoDB 4.4** Community a correr em `localhost:27017` (a versão com que o projeto foi testado), com a *shell* `mongo` que o acompanha.
@@ -168,7 +168,7 @@ Regras de validação:
 
 | Método | Rota | O que faz | Respostas |
 |---|---|---|---|
-| `GET` | `/experts` | Lista os especialistas (aceita filtros na *query string*, por exemplo `?area=ave`) | `200` `ExpertFound` |
+| `GET` | `/experts` | Lista os especialistas | `200` `ExpertFound` |
 | `POST` | `/experts` | Cria um especialista (cabeçalho `location` com a rota do novo registo) | `201` `ExpertCreated`, `406` |
 | `GET` | `/experts/:id` | Devolve um especialista | `200` `ExpertFound`, `404` `ExpertNotFound`, `406` |
 | `PUT` | `/experts/:id` | Altera um especialista | `200` `ExpertUpdated`, `404` `ExpertNotFound`, `406` |
@@ -226,7 +226,7 @@ O projeto original não tem testes automáticos, e este miniprojeto segue a mesm
 
 ## Variáveis de ambiente da API
 
-O ficheiro `backend/config/config.js` do livro trazia a palavra-passe da base de dados Atlas e de uma conta de correio dos autores. Esses valores foram retirados, e a configuração vem agora só de variáveis de ambiente:
+O ficheiro `backend/config/config.js` do livro trazia a palavra-passe da base de dados Atlas e de uma conta de correio dos autores. Esses valores foram retirados do código atual (continuam no primeiro commit, que reproduz o original), e a configuração vem agora só de variáveis de ambiente:
 
 | Variável | Obrigatória | Para quê |
 |---|---|---|
